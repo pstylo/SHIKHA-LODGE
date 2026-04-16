@@ -654,69 +654,94 @@
     <h2 class="section-title" style="margin-bottom:8px;">What Trekkers Say</h2>
     <div class="divider"></div>
 
-    <div class="testimonial-grid">
+    <!-- .testimonial-carousel wraps the arrow buttons + the sliding track.
+         padding: 0 52px in CSS makes room for the absolutely-positioned buttons. -->
+    <div class="testimonial-carousel">
 
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"We stayed two nights in the See You Lodge from Shikha. The hosts were very nice and welcoming. The food was amazing and we tried their traditional raksi. Also the village is very beautiful."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar" style="background:#d4e8f5;">AG</div>
-          <div>
-            <div class="reviewer-name">Ariana Goia</div>
-            <div class="reviewer-country">Google · 3 months ago</div>
+      <!-- Left arrow button — disabled when already at the first card -->
+      <button class="carousel-btn" id="carousel-prev" aria-label="Previous reviews">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <!-- overflow:hidden clips any cards outside the visible 3-wide window -->
+      <div class="testimonial-track-wrapper">
+
+        <!-- The track slides left/right via transform: translateX() in JS -->
+        <div class="testimonial-track" id="testimonial-track">
+
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"We stayed two nights in the See You Lodge from Shikha. The hosts were very nice and welcoming. The food was amazing and we tried their traditional raksi. Also the village is very beautiful."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#d4e8f5;">AG</div>
+              <div>
+                <div class="reviewer-name">Ariana Goia</div>
+                <div class="reviewer-country">Google · 3 months ago</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Very clean and comfy room with amazing mountain view. It's a family-run hotel with a garden where they grow veggies. You can expect delicious home-made food and their apple pie is not to be missed!"</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar" style="background:#fce8d4;">YJ</div>
-          <div>
-            <div class="reviewer-name">Yi Jen Chang</div>
-            <div class="reviewer-country">Google · Local Guide</div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Very clean and comfy room with amazing mountain view. It's a family-run hotel with a garden where they grow veggies. You can expect delicious home-made food and their apple pie is not to be missed!"</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#fce8d4;">YJ</div>
+              <div>
+                <div class="reviewer-name">Yi Jen Chang</div>
+                <div class="reviewer-country">Google · Local Guide</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Great location for a midway stop between Tatopani and Ghorepani. Food is very good especially the dal bhat cooked with fresh ingredients. Rooms have working wifi and solar hot showers. Clean and not humid."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar" style="background:#d4ead4;">⭐</div>
-          <div>
-            <div class="reviewer-name">Anonymous</div>
-            <div class="reviewer-country">Google</div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Great location for a midway stop between Tatopani and Ghorepani. Food is very good especially the dal bhat cooked with fresh ingredients. Rooms have working wifi and solar hot showers. Clean and not humid."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#d4ead4;">⭐</div>
+              <div>
+                <div class="reviewer-name">Anonymous</div>
+                <div class="reviewer-country">Google</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Great place to stay on the way to Ghorepani. New clean rooms, really hot solar shower, tasty food (especially momos), friendly owners and terrific views of the valley and Dhaulagiri."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar" style="background:#f5d4d4;">DK</div>
-          <div>
-            <div class="reviewer-name">Dmitry Koshkin</div>
-            <div class="reviewer-country">Google · Local Guide</div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Great place to stay on the way to Ghorepani. New clean rooms, really hot solar shower, tasty food (especially momos), friendly owners and terrific views of the valley and Dhaulagiri."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#f5d4d4;">DK</div>
+              <div>
+                <div class="reviewer-name">Dmitry Koshkin</div>
+                <div class="reviewer-country">Google · Local Guide</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"We were surprised to find this impeccably clean and well-maintained accommodation. The room had a private bathroom with a lovely hot shower, and everything was spotless. The food was also very good. The value for money was excellent."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar" style="background:#e8d4f5;">MK</div>
-          <div>
-            <div class="reviewer-name">MariaK449</div>
-            <div class="reviewer-country">TripAdvisor</div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"We were surprised to find this impeccably clean and well-maintained accommodation. The room had a private bathroom with a lovely hot shower, and everything was spotless. The food was also very good. The value for money was excellent."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#e8d4f5;">MK</div>
+              <div>
+                <div class="reviewer-name">MariaK449</div>
+                <div class="reviewer-country">TripAdvisor</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-    </div><!-- end .testimonial-grid -->
+        </div><!-- end .testimonial-track -->
+      </div><!-- end .testimonial-track-wrapper -->
+
+      <!-- Right arrow button — disabled when at the last visible card -->
+      <button class="carousel-btn" id="carousel-next" aria-label="Next reviews">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+
+    </div><!-- end .testimonial-carousel -->
   </div>
 </section>
 

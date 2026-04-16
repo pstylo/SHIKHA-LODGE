@@ -199,10 +199,65 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 
 // Select all cards we want to animate, then set up their starting state
-// and start watching each one with our observer
-document.querySelectorAll('.card, .fact-card, .testimonial-card, .float-card').forEach(el => {
+// and start watching each one with our observer.
+// Note: .testimonial-card is excluded — carousel cards are always fully
+// visible in the DOM and the carousel slide itself provides the transition.
+document.querySelectorAll('.card, .fact-card, .float-card').forEach(el => {
   el.style.opacity   = '0';              // start invisible
   el.style.transform = 'translateY(24px)';  // start shifted 24px downward
   el.style.transition = 'opacity .55s ease, transform .55s ease';  // smooth animation
   observer.observe(el);  // start watching this element
 });
+
+
+/* ── Reviews carousel ────────────────────────────────────────────────────────
+
+  The track holds all 5 cards in a flex row. We slide it left/right by
+  translating it by multiples of (cardWidth + gap).
+
+  visibleCount() returns 3 on desktop and 1 on mobile (≤600px).
+  maxIndex() is the highest position we can scroll to without showing
+  blank space — i.e. total cards minus however many are visible at once.
+*/
+(function () {
+  const track   = document.getElementById('testimonial-track');
+  const cards   = Array.from(track.querySelectorAll('.testimonial-card'));
+  const prevBtn = document.getElementById('carousel-prev');
+  const nextBtn = document.getElementById('carousel-next');
+  let current   = 0;
+
+  function visibleCount() {
+    return window.innerWidth <= 600 ? 1 : 3;
+  }
+
+  function maxIndex() {
+    return cards.length - visibleCount();   // 5 - 3 = 2 on desktop; 5 - 1 = 4 on mobile
+  }
+
+  function slide() {
+    // card width comes from the rendered element (CSS calc sets it automatically)
+    const gap       = 20;
+    const cardWidth = cards[0].offsetWidth;
+    track.style.transform = `translateX(-${current * (cardWidth + gap)}px)`;
+
+    // Disable buttons at the boundaries so users can't slide past the ends
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current >= maxIndex();
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (current > 0) { current--; slide(); }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (current < maxIndex()) { current++; slide(); }
+  });
+
+  // On resize (e.g. rotating a phone), clamp the index and recalculate
+  window.addEventListener('resize', () => {
+    current = Math.min(current, maxIndex());
+    slide();
+  });
+
+  slide();  // set initial button states (prev disabled at start)
+}());
