@@ -313,12 +313,12 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(27,79,138,.15); }
   overflow: hidden;
   /* The real photo is the background — it scales to cover the full section,
      centered so the mountain peaks are always visible */
-  background: url('images/annapurna-mountain-panorama.jpg') center center / cover no-repeat;
+  background: url('images/annapurna-mountain-panorama.jpg') center -15% / cover no-repeat;
   text-align: center;
   padding: 120px 20px 80px;
 }
 
-/* ::before adds a dark blue overlay on top of the photo.
+/* ::before adds a dark blue overlay on top of the pho  to.
    This keeps all the white text and buttons readable against the bright image.
    rgba(15,42,74,0.55) = deep navy blue at 55% opacity.
    z-index: 1 stacks this above the background image but below our content. */
