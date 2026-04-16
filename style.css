@@ -1204,6 +1204,14 @@ section { padding: 88px 0; }
   font-size: .88rem;
 }
 
+/* Links inside contact methods (phone, WhatsApp, email) */
+.contact-method-value a {
+  color: var(--white);
+  text-decoration: none;
+  transition: color .2s;
+}
+.contact-method-value a:hover { color: var(--orange-l); }
+
 /* The booking form on the right side of the contact section */
 .contact-form {
   background: rgba(255,255,255,.06);

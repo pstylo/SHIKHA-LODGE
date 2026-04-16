@@ -726,8 +726,10 @@
             <div class="contact-method-icon icon-bg-amber">📞</div>
             <div>
               <div class="contact-method-label">Phone</div>
-              <!-- class="placeholder" styles this differently while the number isn't added yet -->
-              <div class="contact-method-value placeholder">+977 — (add phone number)</div>
+              <div class="contact-method-value">
+                <a href="tel:+9779847712898">+977 9847712898</a><br>
+                <a href="tel:+9779846778061">+977 9846778061</a>
+              </div>
             </div>
           </div>
 
@@ -735,7 +737,9 @@
             <div class="contact-method-icon icon-bg-green">💬</div>
             <div>
               <div class="contact-method-label">WhatsApp</div>
-              <div class="contact-method-value placeholder">+977 — (add WhatsApp number)</div>
+              <div class="contact-method-value">
+                <a href="https://wa.me/9779803262532" target="_blank" rel="noopener">+977 9803262532</a>
+              </div>
             </div>
           </div>
 
@@ -743,7 +747,9 @@
             <div class="contact-method-icon icon-bg-blue">📧</div>
             <div>
               <div class="contact-method-label">Email</div>
-              <div class="contact-method-value placeholder">your@email.com</div>
+              <div class="contact-method-value">
+                <a href="mailto:info.seeyoulodge@gmail.com">info.seeyoulodge@gmail.com</a>
+              </div>
             </div>
           </div>
 
@@ -763,54 +769,40 @@
       <div class="contact-form">
         <h3>Send Us a Message</h3>
 
-        <!-- <form> groups form inputs together.
-             onsubmit="handleSubmit(event)" calls our JS function when submitted.
-             "event" is automatically passed by the browser and lets us use
-             e.preventDefault() to stop the page from reloading. -->
-        <form onsubmit="handleSubmit(event)">
+        <!-- Netlify Forms: data-netlify="true" tells Netlify to capture submissions.
+             name="booking-enquiry" is the form's identifier in the Netlify dashboard.
+             onsubmit="handleSubmit(event)" sends the data via fetch (no page reload). -->
+        <form name="booking-enquiry" method="POST" data-netlify="true" onsubmit="handleSubmit(event)" id="booking-form">
+
+          <!-- Netlify requires this hidden field when submitting via JavaScript fetch -->
+          <input type="hidden" name="form-name" value="booking-enquiry" />
 
           <!-- form-row puts two fields side by side -->
           <div class="form-row">
             <div class="form-group">
-              <!-- <label> describes what an input is for.
-                   for="name" connects it to the input with id="name" —
-                   clicking the label focuses the input. -->
               <label for="name">Your Name</label>
-              <!-- type="text" means a plain text input field.
-                   placeholder shows grey hint text when empty.
-                   required means the form won't submit if this is empty. -->
-              <input type="text" id="name" placeholder="e.g. Maria Lopez" required />
+              <input type="text" id="name" name="name" placeholder="e.g. Maria Lopez" required />
             </div>
             <div class="form-group">
               <label for="email">Email Address</label>
-              <!-- type="email" validates that what's typed looks like an email -->
-              <input type="email" id="email" placeholder="your@email.com" required />
+              <input type="email" id="email" name="email" placeholder="your@email.com" required />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="checkin">Check-in Date</label>
-              <!-- type="date" shows a calendar picker -->
-              <input type="date" id="checkin" />
+              <label for="arrival">Arrival Date</label>
+              <input type="date" id="arrival" name="arrival" />
             </div>
             <div class="form-group">
-              <label for="nights">Number of Nights</label>
-              <!-- <select> creates a dropdown menu.
-                   Each <option> is one choice in the list. -->
-              <select id="nights">
-                <option value="">Select…</option>
-                <option>1 night</option>
-                <option>2 nights</option>
-                <option>3 nights</option>
-                <option>4+ nights</option>
-              </select>
+              <label for="departure">Departure Date</label>
+              <input type="date" id="departure" name="departure" />
             </div>
           </div>
 
           <div class="form-group">
             <label for="guests">Number of Guests</label>
-            <select id="guests">
+            <select id="guests" name="guests">
               <option value="">Select…</option>
               <option>1 person</option>
               <option>2 people</option>
@@ -821,12 +813,10 @@
 
           <div class="form-group">
             <label for="message">Message or Questions</label>
-            <!-- <textarea> is a multi-line text input. It can be resized by the user. -->
-            <textarea id="message" placeholder="Trail conditions, dietary needs, anything you'd like to know…"></textarea>
+            <textarea id="message" name="message" placeholder="Trail conditions, dietary needs, anything you'd like to know…"></textarea>
           </div>
 
-          <!-- type="submit" makes this button submit the form when clicked -->
-          <button type="submit" class="btn-submit">✉ Send Message</button>
+          <button type="submit" class="btn-submit">✉ Send Enquiry</button>
 
         </form><!-- end form -->
 

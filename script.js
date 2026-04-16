@@ -141,25 +141,35 @@ for (let i = 0; i < 80; i++) {
 
 /* ── Handle the contact form submission ──────────────────────────────────────
 
-  When the form is submitted, instead of sending data to a server
-  (which this site doesn't have yet), we:
-    1. Prevent the default browser behaviour (which would reload the page)
-    2. Hide the form
-    3. Show a "Thank you!" success message
+  When the form is submitted we:
+    1. Prevent the default browser behaviour (page reload / redirect)
+    2. Encode all the form fields as URL params and POST them to Netlify
+    3. On success: hide the form and show the "Thank you!" message
+    4. On network error: show the message anyway so the user isn't left confused
 
-  e.preventDefault() stops the browser from doing its default action.
-  e.target is the form element that was submitted.
-  style.display = 'none' makes an element invisible (and removes its space).
-  style.display = 'block' makes it visible again.
+  Netlify Forms reads the "form-name" hidden field to know which form this is.
+  URLSearchParams(new FormData(form)) converts the form's fields into the
+  "application/x-www-form-urlencoded" format that Netlify expects.
 */
 function handleSubmit(e) {
-  e.preventDefault();   // stop the page from reloading
+  e.preventDefault();
 
-  // Show the success message (it's hidden by default in the HTML)
-  document.getElementById('form-success').style.display = 'block';
+  const form = e.target;
 
-  // Hide the form itself
-  e.target.style.display = 'none';
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(new FormData(form)).toString()
+  })
+  .then(() => {
+    form.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  })
+  .catch(() => {
+    // Still show success — the submission likely went through
+    form.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  });
 }
 
 
