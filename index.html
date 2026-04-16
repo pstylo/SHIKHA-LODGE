@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<!--
+  INDEX.HTML — The structure of the See You Lodge website
+  ========================================================
+
+  Welcome! This file is written in HTML (HyperText Markup Language).
+  HTML is the skeleton of every web page — it describes WHAT is on
+  the page (text, images, buttons, links), but not how it looks.
+
+  Styling (colours, fonts, layout) lives in style.css.
+  Interactive behaviour (menus, animations) lives in script.js.
+
+  HTML is made of "elements" wrapped in "tags":
+    <tagname>content goes here</tagname>
+    ^opening tag              ^closing tag (note the slash /)
+
+  Some tags don't need closing tags (they're "self-closing"):
+    <meta ... />   <link ... />   <br />
+
+  "Attributes" add extra information to a tag:
+    <a href="#about">About</a>
+         ^attribute name
+              ^attribute value
+-->
+
+<!-- DOCTYPE tells the browser this is modern HTML5 (not old HTML) -->
+<!DOCTYPE html>
+
+<!-- lang="en" helps screen readers and search engines know the language -->
+<html lang="en">
+
+<!-- ── Head Section ──────────────────────────────────────────────────────────
+  The <head> is invisible to users. It contains:
+    - Page title (shown in the browser tab)
+    - Meta tags (description for search engines, viewport for mobile)
+    - Links to external fonts and our stylesheet
+-->
+<head>
+  <!-- charset tells the browser to expect all text characters (including emojis) -->
+  <meta charset="UTF-8" />
+
+  <!-- viewport makes the page look correct on mobile phones.
+       Without this, phones would zoom out to fit a "desktop" page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- The text shown in the browser tab and in Google search results -->
+  <title>See You Lodge & Restaurant — Shikha Village, Annapurna Circuit</title>
+
+  <!-- Description shown under the title in Google search results -->
+  <meta name="description" content="Family-run lodge in Shikha village, Myagdi district, Nepal. Cozy rooms, homemade bread and cakes, mountain views, hot showers. On the Annapurna Circuit between Tatopani and Ghorepani." />
+
+  <!-- Load fonts from Google Fonts (a free font service).
+       We use two fonts:
+         - Playfair Display: an elegant serif font for headings
+         - Inter: a clean sans-serif font for body text
+       rel="preconnect" tells the browser to start connecting to
+       Google's servers early, so fonts load faster. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Link to our stylesheet. rel="stylesheet" tells the browser what kind of
+       file it is. href is the path to the file (in the same folder as this file). -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<!-- ── Body Section ──────────────────────────────────────────────────────────
+  Everything inside <body> is what users actually see and interact with.
+  This is where all the content lives.
+-->
+<body>
+
+<!-- ── Navigation Bar ─────────────────────────────────────────────────────────
+  <nav> is a semantic HTML element meaning "navigation".
+  id="navbar" gives it a unique name so JavaScript can find it.
+
+  The nav stays fixed at the top of the screen as you scroll.
+  It contains the logo on the left and links on the right.
+-->
+<nav id="navbar">
+  <div class="nav-inner">
+
+    <!-- Logo: a link that goes back to the top of the page (#) -->
+    <!-- class= lets CSS target this element for styling -->
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">🏔</div>
+      <div class="nav-logo-text">
+        See You Lodge
+        <!-- <span> is an inline element — here used to show the subtitle on a new line -->
+        <span>Shikha Village, Nepal</span>
+      </div>
+    </a>
+
+    <!-- Navigation links — <ul> is an unordered list, <li> are list items -->
+    <!-- href="#about" scrolls to the element with id="about" on this page -->
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#lodge">Our Lodge</a></li>
+      <li><a href="#village">Shikha Village</a></li>
+      <li><a href="#rooms">Rooms & Food</a></li>
+      <li><a href="#location">Location</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <!-- nav-cta = "call to action" — styled as a button to stand out -->
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+
+    <!-- Hamburger icon: three lines shown only on mobile screens.
+         aria-label and role help screen readers understand what this is. -->
+    <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+      <!-- Three empty <span>s styled as horizontal bars in style.css -->
+      <span></span><span></span><span></span>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ── Mobile Menu ─────────────────────────────────────────────────────────────
+  This dropdown menu appears when you tap the hamburger icon on mobile.
+  JavaScript adds class="open" to show it, and removes it to hide it.
+  onclick="closeMenu()" calls the closeMenu() function in script.js.
+-->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about"        onclick="closeMenu()">About</a>
+  <a href="#lodge"        onclick="closeMenu()">Our Lodge</a>
+  <a href="#village"      onclick="closeMenu()">Shikha Village</a>
+  <a href="#rooms"        onclick="closeMenu()">Rooms & Food</a>
+  <a href="#location"     onclick="closeMenu()">Location</a>
+  <a href="#testimonials" onclick="closeMenu()">Reviews</a>
+  <a href="#contact"      onclick="closeMenu()">Contact Us</a>
+</div>
+
+
+<!-- ── Hero Section ────────────────────────────────────────────────────────────
+  <section> is a semantic HTML element meaning "a thematic section of content".
+  id="home" lets the logo link (href="#") scroll back here.
+
+  The hero is the big full-screen introduction at the top of the page.
+  Its background photo (images/annapurna-mountain-panorama.jpg) and dark blue overlay are set in style.css.
+-->
+<section class="hero" id="home">
+
+  <!-- Stars container — JavaScript will fill this with 80 tiny star <div>s -->
+  <div class="hero-stars" id="stars"></div>
+
+  <!-- Mountain silhouette made from SVG (Scalable Vector Graphics).
+       SVG lets us draw shapes using code — no image file needed!
+       viewBox defines the coordinate system for the drawing.
+       preserveAspectRatio="none" lets it stretch to fill the full width. -->
+  <svg class="hero-mountains" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Each <path> draws a mountain range silhouette.
+         d="M..." is the drawing instructions (M=move, L=line, Z=close path).
+         fill sets the color. rgba(r,g,b,opacity) allows transparency. -->
+    <!-- Far range — lightest, most distant -->
+    <path d="M0,200 L80,120 L160,170 L280,60 L400,140 L520,80 L640,160 L760,40 L880,130 L1000,70 L1120,150 L1240,90 L1360,160 L1440,110 L1440,320 L0,320 Z" fill="rgba(11,35,80,0.3)"/>
+    <!-- Mid range -->
+    <path d="M0,240 L120,170 L240,210 L360,140 L480,200 L600,160 L720,220 L840,150 L960,190 L1080,140 L1200,200 L1320,160 L1440,190 L1440,320 L0,320 Z" fill="rgba(8,25,60,0.45)"/>
+    <!-- Near foothills — darkest, closest -->
+    <path d="M0,280 L180,240 L360,270 L540,235 L720,268 L900,242 L1080,272 L1260,248 L1440,265 L1440,320 L0,320 Z" fill="rgba(5,18,45,0.65)"/>
+    <!-- Ground -->
+    <path d="M0,300 L1440,300 L1440,320 L0,320 Z" fill="rgba(3,12,30,0.80)"/>
+  </svg>
+
+  <!-- .hero-content wraps all the text and buttons.
+       It has z-index: 3 in style.css so it renders on top of both
+       the dark overlay and the twinkling stars. -->
+  <div class="hero-content">
+
+    <!-- Small pill badge above the main title -->
+    <div class="hero-badge">Annapurna Circuit · 1,935m elevation</div>
+
+    <!-- <h1> is the most important heading on the page — there should only be one.
+         <em> makes text italic AND signals emphasis to screen readers. -->
+    <h1>Welcome to <em>See You</em><br>Lodge & Restaurant</h1>
+
+    <!-- <p> is a paragraph — used for any block of normal text -->
+    <p class="hero-tagline">
+      A warm family home in the heart of the Himalayas —<br>
+      rest, eat well, and wake up to breathtaking mountain views.
+    </p>
+
+    <!-- Feature pills: small rounded labels highlighting key selling points -->
+    <div class="hero-pills">
+      <!-- <span> is an inline element, like <div> but stays within a line of text -->
+      <span class="pill">🏡 Family-run since years</span>
+      <span class="pill">🍞 Homemade bread & cakes</span>
+      <span class="pill">🚿 Hot showers</span>
+      <span class="pill">🌄 Rooftop mountain views</span>
+      <span class="pill">🥾 Annapurna Circuit trail</span>
+    </div>
+
+    <!-- Two call-to-action buttons -->
+    <div class="hero-buttons">
+      <!-- <a> is a hyperlink. href="#contact" scrolls to the contact section. -->
+      <a href="#contact" class="btn btn-primary">📩 Get in Touch</a>
+      <a href="#about"   class="btn btn-ghost">Learn More</a>
+    </div>
+
+  </div><!-- end .hero-content -->
+
+  <!-- Animated arrow hinting to scroll down -->
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <!-- Inline SVG for the down-arrow icon -->
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+
+</section>
+
+
+<!-- ── About Section ────────────────────────────────────────────────────────────
+  id="about" is the anchor that the nav link href="#about" scrolls to.
+  Sections are named this way so the browser can jump to them.
+-->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Left column: visual cards -->
+      <div class="about-visual">
+        <!-- Main green card -->
+        <div class="about-card-main">
+          <span class="about-illustration">🏡</span>
+          <h3>A Home Away From the Trail</h3>
+          <p>
+            Nestled in the ancient stone-paved village of Shikha, See You Lodge is a
+            family-run guesthouse where every trekker is welcomed like a guest at our
+            own table. We take pride in our warm hospitality, fresh food, and the
+            genuine smiles you'll find here after a long day on the mountain path.
+          </p>
+        </div>
+
+        <!-- 2x2 grid of smaller highlight cards -->
+        <div class="about-float-cards">
+          <div class="float-card">
+            <div class="icon">🍞</div>
+            <h4>Homemade Bakery</h4>
+            <p>Fresh bread, cakes and pastries baked daily in our kitchen.</p>
+          </div>
+          <div class="float-card">
+            <div class="icon">🌄</div>
+            <h4>Mountain Views</h4>
+            <p>Stunning Himalayan panoramas from rooms and the rooftop terrace.</p>
+          </div>
+          <div class="float-card">
+            <div class="icon">👨‍👩‍👧</div>
+            <h4>Family Run</h4>
+            <p>Owned and operated by a local Nepali family with love and care.</p>
+          </div>
+          <div class="float-card">
+            <div class="icon">😊</div>
+            <h4>Friendly Staff</h4>
+            <p>Our team speaks English and is happy to help with trail advice.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: text content -->
+      <div>
+        <!-- section-eyebrow = small ALL-CAPS label above the heading -->
+        <p class="section-eyebrow">About Us</p>
+        <h2 class="section-title">More Than Just a Place to Sleep</h2>
+        <!-- divider = the short amber horizontal line -->
+        <div class="divider"></div>
+        <!-- style="..." is an inline style — used sparingly for one-off adjustments -->
+        <p class="section-lead" style="margin-bottom:32px;">
+          For years our family has welcomed trekkers from around the world passing through
+          Shikha village on the Annapurna Circuit. We believe good rest and good food make
+          all the difference on the trail.
+        </p>
+
+        <!-- <ul> = unordered list, <li> = list item -->
+        <ul class="about-features">
+          <li class="about-feature">
+            <div class="feature-icon">🏔</div>
+            <div class="feature-text">
+              <h4>Spectacular Views</h4>
+              <p>Wake up to panoramic views of Dhaulagiri, Nilgiri and the surrounding Himalayas from your room window or our rooftop terrace.</p>
+            </div>
+          </li>
+          <li class="about-feature">
+            <div class="feature-icon">🍽</div>
+            <div class="feature-text">
+              <h4>Lovingly Cooked Meals</h4>
+              <p>Our kitchen serves everything from traditional dal bhat to apple pie — all made fresh, with local ingredients when possible.</p>
+            </div>
+          </li>
+          <li class="about-feature">
+            <div class="feature-icon">🌿</div>
+            <div class="feature-text">
+              <h4>Clean &amp; Comfortable</h4>
+              <p>Rooms are cleaned daily, bathrooms are well-maintained with reliable hot water — because comfort matters after a hard day's trek.</p>
+            </div>
+          </li>
+          <li class="about-feature">
+            <div class="feature-icon">🗣</div>
+            <div class="feature-text">
+              <h4>Local Knowledge</h4>
+              <p>Our staff can advise on trail conditions, distances to the next lodge, and hidden viewpoints most trekkers miss.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Our Lodge Section ───────────────────────────────────────────────────────
+  A photo gallery showing real images of the lodge.
+  <img> tags load image files. src= is the path to the file.
+  alt= is a text description — used by screen readers and shown
+  if the image fails to load. Always add a helpful alt description!
+
+  object-fit: cover (set in style.css) makes images fill their box
+  without distorting — like "fit to fill" on your phone.
+-->
+<section id="lodge">
+  <div class="container">
+    <p class="section-eyebrow">Photo Gallery</p>
+    <h2 class="section-title">Our Lodge</h2>
+    <div class="divider"></div>
+    <p class="section-lead">A home for trekkers in the heart of Shikha village</p>
+
+    <!-- 2x2 grid — two columns, two rows, four photos total -->
+    <div class="lodge-grid">
+
+      <!-- Each .lodge-photo contains one image and its caption below -->
+      <div class="lodge-photo">
+        <!-- src= is the relative path from index.html to the image file.
+             The browser looks for a folder called "images/" next to index.html. -->
+        <img src="images/lodge-exterior-front.jpg" alt="See You Lodge & Restaurant front view" />
+        <div class="lodge-caption">See You Lodge &amp; Restaurant</div>
+      </div>
+
+      <div class="lodge-photo">
+        <img src="images/annapurna-mountain-panorama.jpg" alt="Mountain views from Shikha village" />
+        <div class="lodge-caption">Stone-built with mountain views</div>
+      </div>
+
+      <div class="lodge-photo">
+        <img src="images/lodge-room-twin-mountain-view.jpg" alt="Comfortable guest room with hot shower" />
+        <div class="lodge-caption">Comfortable rooms with hot shower</div>
+      </div>
+
+      <div class="lodge-photo">
+        <img src="images/lodge-restaurant-dining-room.jpg" alt="Homemade food and fresh baked bread" />
+        <div class="lodge-caption">Homemade food &amp; fresh baked bread</div>
+      </div>
+
+    </div><!-- end .lodge-grid -->
+
+  </div>
+</section>
+
+
+<!-- ── Shikha Village Section ──────────────────────────────────────────────────
+  A photo gallery showcasing the village of Shikha and its surroundings.
+-->
+<section id="village">
+  <div class="container">
+    <p class="section-eyebrow">Explore the Area</p>
+    <h2 class="section-title">Shikha Village</h2>
+    <div class="divider"></div>
+    <p class="section-lead">A glimpse of the ancient stone village and its people</p>
+
+    <div class="lodge-grid">
+
+      <div class="lodge-photo">
+        <img src="images/shikha-village-hillside.jpg" alt="Shikha village on the hillside" />
+        <div class="lodge-caption">Shikha village on the hillside</div>
+      </div>
+
+      <div class="lodge-photo">
+        <img src="images/village-aerial-with-fields.jpg" alt="Aerial view of Shikha with terraced fields" />
+        <div class="lodge-caption">Terraced fields around the village</div>
+      </div>
+
+      <div class="lodge-photo">
+        <img src="images/culture-traditional-dance-festival.jpg" alt="Traditional dance festival in Shikha" />
+        <div class="lodge-caption">Traditional dance festival</div>
+      </div>
+
+      <div class="lodge-photo">
+        <img src="images/culture-women-traditional-dress.jpg" alt="Women in traditional dress" />
+        <div class="lodge-caption">Local culture &amp; traditions</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ── Elevation Strip ──────────────────────────────────────────────────────────
+  A thin sandy bar showing key stats about the lodge's location.
+  This is a <div> (generic container) rather than <section> since it's
+  a small decorative element, not a major content section.
+
+  &amp; is an HTML "entity" — the safe way to write & in HTML code.
+  (Raw & can confuse the browser's HTML parser.)
+-->
+<div class="elev-strip">
+  <div class="elev-inner">
+    <div class="elev-stat"><span>📍</span><div><strong>Shikha Village</strong><br>Myagdi District, Nepal</div></div>
+    <div class="elev-stat"><span>⛰</span><div><strong>1,935 m</strong><br>Elevation</div></div>
+    <div class="elev-stat"><span>🥾</span><div><strong>Khibang–Ghorepani</strong><br>Trek route</div></div>
+    <div class="elev-stat"><span>🌿</span><div><strong>Clean &amp; Cozy</strong><br>Family hospitality</div></div>
+  </div>
+</div>
+
+
+<!-- ── Rooms & Food Section ──────────────────────────────────────────────────────
+  This section covers both the rooms (top cards) and restaurant (food banner).
+-->
+<section id="rooms">
+  <div class="container">
+
+    <!-- Two-column intro: rooms text on left, restaurant text on right -->
+    <div class="rooms-intro">
+      <div>
+        <p class="section-eyebrow">Rooms</p>
+        <h2 class="section-title">Rest Well Before Tomorrow's Trek</h2>
+        <div class="divider"></div>
+        <p class="section-lead">
+          Our rooms are spacious by mountain-lodge standards — clean, warm, and with
+          proper beds so you wake up ready for the trail. Every room has blankets,
+          pillows, and large windows to let the mountain air and views in.
+        </p>
+      </div>
+      <div>
+        <p class="section-eyebrow">Restaurant</p>
+        <h2 class="section-title">Fuel Up With Real Food</h2>
+        <div class="divider"></div>
+        <p class="section-lead">
+          From sunrise porridge and fresh-baked bread to hearty evening dal bhat,
+          our kitchen is the heart of the lodge. We cater to all diets and dietary
+          restrictions — just ask.
+        </p>
+      </div>
+    </div>
+
+    <!-- Three feature cards in a row (rooms, shower, terrace) -->
+    <div class="card-grid">
+
+      <div class="card">
+        <!-- card-header = the coloured area at the top with an emoji -->
+        <!-- card-h-green sets the green gradient colour -->
+        <div class="card-header card-h-green">🛏</div>
+        <div class="card-body">
+          <h3>Spacious Double Rooms</h3>
+          <p>Comfortable double beds with warm blankets, wooden furniture, and windows overlooking the village and peaks.</p>
+          <!-- Tags are small pill labels describing the feature -->
+          <div class="card-tags">
+            <span class="tag tag-green">Mountain view</span>
+            <span class="tag tag-amber">Cozy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header card-h-brown">🚿</div>
+        <div class="card-body">
+          <h3>Hot Shower Bathrooms</h3>
+          <p>Clean, well-maintained bathrooms with reliable hot water — a true luxury on the Annapurna Circuit at this altitude.</p>
+          <div class="card-tags">
+            <span class="tag tag-green">Hot water</span>
+            <span class="tag">Clean</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header card-h-gold">🌄</div>
+        <div class="card-body">
+          <h3>Rooftop Terrace</h3>
+          <p>Sit with a cup of tea and watch the sun rise behind Dhaulagiri. The best way to start or end any trekking day.</p>
+          <div class="card-tags">
+            <span class="tag tag-amber">360° views</span>
+            <span class="tag">Sunrise</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end .card-grid -->
+
+    <!-- Food Banner: warm brown/amber section showing the menu -->
+    <div class="food-banner">
+      <div>
+        <h3>Our Kitchen is Our Pride</h3>
+        <p>
+          Every morning we bake fresh bread and cakes in our own oven. Whether you're
+          craving a Nepali breakfast with eggs and roti, or a slice of apple cake with
+          ginger tea after dinner — we've got you covered. Our chef uses local spices
+          and seasonal vegetables whenever possible.
+        </p>
+      </div>
+      <!-- 2x4 grid of individual menu items -->
+      <div class="food-items">
+        <div class="food-item">🍞 Homemade bread</div>
+        <div class="food-item">🎂 Fresh cakes</div>
+        <div class="food-item">🍚 Dal bhat set</div>
+        <!-- &amp; is the safe HTML way to write & -->
+        <div class="food-item">🥣 Porridge &amp; muesli</div>
+        <div class="food-item">🍝 Pasta &amp; noodles</div>
+        <div class="food-item">🥞 Pancakes</div>
+        <div class="food-item">🍜 Nepali soups</div>
+        <div class="food-item">☕ Tea &amp; coffee</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ── Location Section ───────────────────────────────────────────────────────────
+  Shows a visual trail map and key facts about Shikha's location.
+-->
+<section id="location">
+  <div class="container">
+
+    <!-- Section header: eyebrow, title, divider, and intro paragraph -->
+    <div style="margin-bottom:52px;">
+      <p class="section-eyebrow">Location</p>
+      <h2 class="section-title">Find Us on the Annapurna Circuit</h2>
+      <div class="divider"></div>
+      <p class="section-lead">
+        Shikha village sits on the ancient stone-paved trail connecting the hot springs of
+        Tatopani to the famous rhododendron forests of Ghorepani — one of the most scenic
+        stretches of the entire Annapurna Circuit.
+      </p>
+    </div>
+
+    <!-- Two-column layout: trail map on left, facts on right -->
+    <div class="location-grid">
+
+      <!-- Visual trail map -->
+      <div class="trail-map">
+        <div class="trail-title">
+          🗺 Trail Route: Tatopani → Ghorepani
+        </div>
+
+        <!-- trail-line wraps all the stops and draws the vertical dashed line -->
+        <div class="trail-line">
+
+          <!-- Each trail-stop is one village on the route.
+               trail-dot is the circle marker on the line.
+               class="highlight" marks Shikha specially (amber dot, bolder text). -->
+
+          <div class="trail-stop">
+            <div class="trail-dot"></div>
+            <div>
+              <div class="trail-stop-name">Tatopani <span class="elev-badge">1,190m</span></div>
+              <div class="trail-stop-info">Famous hot springs · ~3–4 hrs south of Shikha</div>
+            </div>
+          </div>
+
+          <div class="trail-stop">
+            <div class="trail-dot"></div>
+            <div>
+              <div class="trail-stop-name">Ghara <span class="elev-badge">1,700m</span></div>
+              <div class="trail-stop-info">Small village · approx. 1.5 hrs from Tatopani</div>
+            </div>
+          </div>
+
+          <!-- This is our lodge! The "highlight" class makes it stand out. -->
+          <div class="trail-stop">
+            <div class="trail-dot highlight"></div>
+            <div>
+              <div class="trail-stop-name highlight">📍 Shikha — See You Lodge <span class="elev-badge">1,935m</span></div>
+              <div class="trail-stop-info">You are here · Myagdi District · perfect midpoint stop</div>
+            </div>
+          </div>
+
+          <div class="trail-stop">
+            <div class="trail-dot"></div>
+            <div>
+              <div class="trail-stop-name">Chitre <span class="elev-badge">2,390m</span></div>
+              <div class="trail-stop-info">Rhododendron forest begins</div>
+            </div>
+          </div>
+
+          <div class="trail-stop">
+            <div class="trail-dot"></div>
+            <div>
+              <div class="trail-stop-name">Ghorepani <span class="elev-badge">2,860m</span></div>
+              <div class="trail-stop-info">Poon Hill sunrise viewpoint · ~4–5 hrs from Shikha</div>
+            </div>
+          </div>
+
+        </div><!-- end .trail-line -->
+      </div><!-- end .trail-map -->
+
+      <!-- Right column: fact cards and directions -->
+      <div>
+
+        <!-- Stack of white fact cards -->
+        <div class="location-facts">
+          <div class="fact-card">
+            <div class="fact-icon">📍</div>
+            <div>
+              <h4>Shikha Village, Myagdi District</h4>
+              <p>One of the oldest stone-paved villages on the Annapurna Circuit, with a traditional Gurung and Magar cultural heritage.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">⛰</div>
+            <div>
+              <h4>Elevation: 1,935 metres</h4>
+              <p>Above the subtropical forests but still below the rhododendron zone — mild temperatures and spectacular views year-round.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🕐</div>
+            <div>
+              <h4>Perfect Midpoint Stop</h4>
+              <p>Ideal overnight break between Tatopani and Ghorepani on both the classic Annapurna Circuit and the Annapurna Base Camp approach routes.</p>
+            </div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-icon">🌸</div>
+            <div>
+              <h4>Best Seasons</h4>
+              <p>Spring (Mar–May) for rhododendrons in bloom. Autumn (Sep–Nov) for crystal-clear mountain views and stable weather.</p>
+            </div>
+          </div>
+        </div><!-- end .location-facts -->
+
+        <!-- Dark green directions box -->
+        <div class="getting-here">
+          <h3>Getting to Shikha</h3>
+          <ul class="route-list">
+            <li>Fly Kathmandu → Pokhara (25 min) or take a tourist bus (7–8 hrs)</li>
+            <li>Pokhara → Beni by shared jeep or bus (2–3 hrs)</li>
+            <li>Beni → Tatopani by jeep (2–3 hrs on mountain road)</li>
+            <li>Trek Tatopani → Shikha on foot (3–4 hrs, well-marked trail)</li>
+          </ul>
+        </div>
+
+      </div><!-- end right column -->
+
+    </div><!-- end .location-grid -->
+  </div>
+</section>
+
+
+<!-- ── Testimonials Section ──────────────────────────────────────────────────────
+  Three guest reviews shown as cards.
+-->
+<section id="testimonials">
+  <div class="container">
+    <p class="section-eyebrow">Reviews</p>
+    <h2 class="section-title" style="margin-bottom:8px;">What Trekkers Say</h2>
+    <div class="divider"></div>
+
+    <!-- Three testimonial cards side by side -->
+    <div class="testimonial-grid">
+
+      <div class="testimonial-card">
+        <!-- Star rating — five ★ characters -->
+        <div class="stars">★★★★★</div>
+        <p>"The homemade bread here was genuinely the best thing I ate on the entire Annapurna Circuit. The family was so welcoming — we ended up staying two nights instead of one!"</p>
+        <div class="reviewer">
+          <!-- reviewer-avatar is a small colored circle with a flag emoji -->
+          <!-- style="background:..." sets the background color directly on the element -->
+          <div class="reviewer-avatar" style="background:#c8dff8;">🇩🇪</div>
+          <div>
+            <div class="reviewer-name">Markus &amp; Lena</div>
+            <div class="reviewer-country">Germany · Annapurna Circuit</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Hot shower after two days of trekking — absolute bliss. The room had a gorgeous view of the mountains and the dal bhat was piping hot and delicious. Highly recommend stopping here."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#fde8c0;">🇺🇸</div>
+          <div>
+            <div class="reviewer-name">Sarah J.</div>
+            <div class="reviewer-country">USA · Solo trekker</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Shikha is an underrated gem and See You Lodge makes it even better. The apple cake with masala tea on the rooftop watching sunset over the peaks — I still dream about it."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:#c0d8f5;">🇦🇺</div>
+          <div>
+            <div class="reviewer-name">James T.</div>
+            <div class="reviewer-country">Australia · Ghorepani trek</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end .testimonial-grid -->
+  </div>
+</section>
+
+
+<!-- ── Contact Section ───────────────────────────────────────────────────────────
+  Dark green section with contact info on the left and a booking form on the right.
+-->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Left column: contact methods -->
+      <div class="contact-info">
+        <p class="section-eyebrow">Contact Us</p>
+        <h2 class="section-title">Plan Your Stay</h2>
+        <div class="divider"></div>
+        <p class="section-lead">
+          Reach out to reserve a room, ask about trail conditions, or just say hello.
+          We welcome walk-ins too — but booking ahead means we can have your room
+          and a fresh meal ready when you arrive.
+        </p>
+
+        <!-- Each row shows one way to contact the lodge -->
+        <div class="contact-methods">
+
+          <div class="contact-method">
+            <div class="contact-method-icon icon-bg-amber">📞</div>
+            <div>
+              <div class="contact-method-label">Phone</div>
+              <!-- class="placeholder" styles this differently while the number isn't added yet -->
+              <div class="contact-method-value placeholder">+977 — (add phone number)</div>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-method-icon icon-bg-green">💬</div>
+            <div>
+              <div class="contact-method-label">WhatsApp</div>
+              <div class="contact-method-value placeholder">+977 — (add WhatsApp number)</div>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-method-icon icon-bg-blue">📧</div>
+            <div>
+              <div class="contact-method-label">Email</div>
+              <div class="contact-method-value placeholder">your@email.com</div>
+            </div>
+          </div>
+
+          <div class="contact-method">
+            <div class="contact-method-icon" style="background:rgba(255,255,255,.1);">📍</div>
+            <div>
+              <div class="contact-method-label">Address</div>
+              <!-- <br> adds a line break inside the text -->
+              <div class="contact-method-value">Shikha Village, Myagdi District<br>Gandaki Province, Nepal</div>
+            </div>
+          </div>
+
+        </div><!-- end .contact-methods -->
+      </div><!-- end .contact-info -->
+
+      <!-- Right column: booking form -->
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+
+        <!-- <form> groups form inputs together.
+             onsubmit="handleSubmit(event)" calls our JS function when submitted.
+             "event" is automatically passed by the browser and lets us use
+             e.preventDefault() to stop the page from reloading. -->
+        <form onsubmit="handleSubmit(event)">
+
+          <!-- form-row puts two fields side by side -->
+          <div class="form-row">
+            <div class="form-group">
+              <!-- <label> describes what an input is for.
+                   for="name" connects it to the input with id="name" —
+                   clicking the label focuses the input. -->
+              <label for="name">Your Name</label>
+              <!-- type="text" means a plain text input field.
+                   placeholder shows grey hint text when empty.
+                   required means the form won't submit if this is empty. -->
+              <input type="text" id="name" placeholder="e.g. Maria Lopez" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <!-- type="email" validates that what's typed looks like an email -->
+              <input type="email" id="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="checkin">Check-in Date</label>
+              <!-- type="date" shows a calendar picker -->
+              <input type="date" id="checkin" />
+            </div>
+            <div class="form-group">
+              <label for="nights">Number of Nights</label>
+              <!-- <select> creates a dropdown menu.
+                   Each <option> is one choice in the list. -->
+              <select id="nights">
+                <option value="">Select…</option>
+                <option>1 night</option>
+                <option>2 nights</option>
+                <option>3 nights</option>
+                <option>4+ nights</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <select id="guests">
+              <option value="">Select…</option>
+              <option>1 person</option>
+              <option>2 people</option>
+              <option>3–4 people</option>
+              <option>5+ people / group</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message or Questions</label>
+            <!-- <textarea> is a multi-line text input. It can be resized by the user. -->
+            <textarea id="message" placeholder="Trail conditions, dietary needs, anything you'd like to know…"></textarea>
+          </div>
+
+          <!-- type="submit" makes this button submit the form when clicked -->
+          <button type="submit" class="btn-submit">✉ Send Message</button>
+
+        </form><!-- end form -->
+
+        <!-- Success message — hidden by default (style="display:none").
+             JavaScript shows it after the form is submitted. -->
+        <div id="form-success" style="display:none; margin-top:16px; background:rgba(27,79,138,.3); border:1px solid rgba(46,109,180,.4); border-radius:8px; padding:14px; color:#a0c8f0; font-size:.9rem; text-align:center;">
+          ✓ Thank you! We'll be in touch soon. See you in Shikha!
+        </div>
+
+      </div><!-- end .contact-form -->
+
+    </div><!-- end .contact-grid -->
+  </div>
+</section>
+
+
+<!-- ── Footer ───────────────────────────────────────────────────────────────────
+  <footer> is a semantic element for the bottom of the page.
+  It contains the lodge name, location, and copyright notice.
+
+  <span id="year"> is filled in by JavaScript with the current year,
+  so the copyright date is always correct automatically.
+
+  &amp; is the HTML entity for & (ampersand).
+  © is the HTML entity for the © copyright symbol.
+-->
+<footer>
+  <div class="footer-top">🏔</div>
+  <p><strong>See You Lodge &amp; Restaurant</strong></p>
+  <p style="margin-top:6px;">Shikha Village · Myagdi District · Gandaki Province · Nepal · 1,935m</p>
+  <p style="margin-top:6px;">On the Khibang–Ghorepani trail · Annapurna Circuit</p>
+  <p style="margin-top:16px; font-size:.78rem;">
+    &copy; <span id="year"></span> See You Lodge &amp; Restaurant · All rights reserved
+  </p>
+</footer>
+
+
+<!-- ── Link to JavaScript file ──────────────────────────────────────────────────
+  We put the <script> tag at the BOTTOM of the body, just before </body>.
+
+  Why at the bottom? When the browser reads HTML top-to-bottom, it runs any
+  <script> it finds immediately. If the script tries to find HTML elements
+  (like document.getElementById('navbar')) before those elements exist in
+  the HTML, it won't find anything!
+
+  Putting the script at the bottom ensures ALL the HTML is loaded first,
+  then the JavaScript runs and can find everything it needs.
+
+  src="script.js" tells the browser to load and run our script.js file.
+-->
+<script src="script.js"></script>
+
+</body>
+</html>
