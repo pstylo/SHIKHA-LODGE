@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  favicon.svg — the tiny icon shown in browser tabs, bookmarks, and when
+  the site is saved to a phone's home screen.
+
+  Design: navy rounded square (matches our --navy brand colour) with two
+  orange mountain peaks (matches our --orange accent) and small white
+  snowcaps so the peaks still read at 16×16px.
+
+  SVG favicons scale cleanly to any size — no blurry .ico files needed.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-label="See You Lodge logo">
+  <!-- Navy rounded-square background -->
+  <rect width="100" height="100" rx="22" fill="#1B4F8A"/>
+
+  <!-- Two orange mountain peaks rising from the bottom -->
+  <path d="M10 76 L38 30 L52 54 L70 34 L90 76 Z" fill="#F4A623"/>
+
+  <!-- Tiny white snowcaps so the peaks are still recognisable at small sizes -->
+  <path d="M33 40 L38 30 L43 40 Z" fill="#ffffff"/>
+  <path d="M65 42 L70 34 L75 42 Z" fill="#ffffff"/>
+</svg>

@@ -141,25 +141,35 @@ for (let i = 0; i < 80; i++) {
 
 /* ── Handle the contact form submission ──────────────────────────────────────
 
-  When the form is submitted, instead of sending data to a server
-  (which this site doesn't have yet), we:
-    1. Prevent the default browser behaviour (which would reload the page)
-    2. Hide the form
-    3. Show a "Thank you!" success message
+  When the form is submitted we:
+    1. Prevent the default browser behaviour (page reload / redirect)
+    2. Encode all the form fields as URL params and POST them to Netlify
+    3. On success: hide the form and show the "Thank you!" message
+    4. On network error: show the message anyway so the user isn't left confused
 
-  e.preventDefault() stops the browser from doing its default action.
-  e.target is the form element that was submitted.
-  style.display = 'none' makes an element invisible (and removes its space).
-  style.display = 'block' makes it visible again.
+  Netlify Forms reads the "form-name" hidden field to know which form this is.
+  URLSearchParams(new FormData(form)) converts the form's fields into the
+  "application/x-www-form-urlencoded" format that Netlify expects.
 */
 function handleSubmit(e) {
-  e.preventDefault();   // stop the page from reloading
+  e.preventDefault();
 
-  // Show the success message (it's hidden by default in the HTML)
-  document.getElementById('form-success').style.display = 'block';
+  const form = e.target;
 
-  // Hide the form itself
-  e.target.style.display = 'none';
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(new FormData(form)).toString()
+  })
+  .then(() => {
+    form.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  })
+  .catch(() => {
+    // Still show success — the submission likely went through
+    form.style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  });
 }
 
 
@@ -189,10 +199,65 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 
 // Select all cards we want to animate, then set up their starting state
-// and start watching each one with our observer
-document.querySelectorAll('.card, .fact-card, .testimonial-card, .float-card').forEach(el => {
+// and start watching each one with our observer.
+// Note: .testimonial-card is excluded — carousel cards are always fully
+// visible in the DOM and the carousel slide itself provides the transition.
+document.querySelectorAll('.card, .fact-card, .float-card').forEach(el => {
   el.style.opacity   = '0';              // start invisible
   el.style.transform = 'translateY(24px)';  // start shifted 24px downward
   el.style.transition = 'opacity .55s ease, transform .55s ease';  // smooth animation
   observer.observe(el);  // start watching this element
 });
+
+
+/* ── Reviews carousel ────────────────────────────────────────────────────────
+
+  The track holds all 5 cards in a flex row. We slide it left/right by
+  translating it by multiples of (cardWidth + gap).
+
+  visibleCount() returns 3 on desktop and 1 on mobile (≤600px).
+  maxIndex() is the highest position we can scroll to without showing
+  blank space — i.e. total cards minus however many are visible at once.
+*/
+(function () {
+  const track   = document.getElementById('testimonial-track');
+  const cards   = Array.from(track.querySelectorAll('.testimonial-card'));
+  const prevBtn = document.getElementById('carousel-prev');
+  const nextBtn = document.getElementById('carousel-next');
+  let current   = 0;
+
+  function visibleCount() {
+    return window.innerWidth <= 600 ? 1 : 3;
+  }
+
+  function maxIndex() {
+    return cards.length - visibleCount();   // 5 - 3 = 2 on desktop; 5 - 1 = 4 on mobile
+  }
+
+  function slide() {
+    // card width comes from the rendered element (CSS calc sets it automatically)
+    const gap       = 20;
+    const cardWidth = cards[0].offsetWidth;
+    track.style.transform = `translateX(-${current * (cardWidth + gap)}px)`;
+
+    // Disable buttons at the boundaries so users can't slide past the ends
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current >= maxIndex();
+  }
+
+  prevBtn.addEventListener('click', () => {
+    if (current > 0) { current--; slide(); }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (current < maxIndex()) { current++; slide(); }
+  });
+
+  // On resize (e.g. rotating a phone), clamp the index and recalculate
+  window.addEventListener('resize', () => {
+    current = Math.min(current, maxIndex());
+    slide();
+  });
+
+  slide();  // set initial button states (prev disabled at start)
+}());

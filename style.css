@@ -313,12 +313,12 @@ nav.scrolled { box-shadow: 0 2px 20px rgba(27,79,138,.15); }
   overflow: hidden;
   /* The real photo is the background — it scales to cover the full section,
      centered so the mountain peaks are always visible */
-  background: url('images/annapurna-mountain-panorama.jpg') center center / cover no-repeat;
+  background: url('images/annapurna-mountain-panorama.jpg') center -15% / cover no-repeat;
   text-align: center;
   padding: 120px 20px 80px;
 }
 
-/* ::before adds a dark blue overlay on top of the photo.
+/* ::before adds a dark blue overlay on top of the pho  to.
    This keeps all the white text and buttons readable against the bright image.
    rgba(15,42,74,0.55) = deep navy blue at 55% opacity.
    z-index: 1 stacks this above the background image but below our content. */
@@ -1035,20 +1035,67 @@ section { padding: 88px 0; }
 
 /* ── Testimonials Section ───────────────────────────────────────────────────
 
-  Three review cards in a row.
+  Horizontal carousel: overflow-hidden viewport + sliding flex track.
+  Arrow buttons are absolutely positioned on either side.
 */
 #testimonials {
   background: var(--sky);
 }
 
-.testimonial-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+/* Outer wrapper — reserves 52px on each side for the arrow buttons */
+.testimonial-carousel {
+  position: relative;
+  padding: 0 52px;
   margin-top: 8px;
 }
 
+/* Clips anything outside the visible window so cards don't bleed out */
+.testimonial-track-wrapper {
+  overflow: hidden;
+}
+
+/* The sliding strip — all 5 cards in one flex row */
+.testimonial-track {
+  display: flex;
+  gap: 20px;
+  transition: transform .42s cubic-bezier(.25, .46, .45, .94);
+  will-change: transform;
+}
+
+/* Arrow buttons — centered vertically on the card track */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+  transition: background .2s, transform .2s, opacity .2s;
+  flex-shrink: 0;
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background: var(--orange);
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* Dim the button when there's nowhere further to go */
+.carousel-btn:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+#carousel-prev { left: 0; }
+#carousel-next { right: 0; }
+
 .testimonial-card {
+  /* Each card takes exactly 1/3 of the visible window (with 2 gaps of 20px) */
+  flex: 0 0 calc((100% - 40px) / 3);
   background: var(--white);
   border-radius: var(--radius-l);
   padding: 28px;
@@ -1094,7 +1141,10 @@ section { padding: 88px 0; }
   width: 36px; height: 36px;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1.1rem;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--navy-d);
+  letter-spacing: .02em;
   flex-shrink: 0;
 }
 
@@ -1203,6 +1253,14 @@ section { padding: 88px 0; }
   font-style: italic;
   font-size: .88rem;
 }
+
+/* Links inside contact methods (phone, WhatsApp, email) */
+.contact-method-value a {
+  color: var(--white);
+  text-decoration: none;
+  transition: color .2s;
+}
+.contact-method-value a:hover { color: var(--orange-l); }
 
 /* The booking form on the right side of the contact section */
 .contact-form {
@@ -1418,7 +1476,8 @@ footer a { color: var(--orange-l); }
   /* Rooms go from 3 columns to 2 columns */
   .card-grid { grid-template-columns: 1fr 1fr; }
 
-  .testimonial-grid { grid-template-columns: 1fr 1fr; }
+  /* testimonial carousel: tighten button padding on tablet */
+  .testimonial-carousel { padding: 0 48px; }
 
   .food-banner { grid-template-columns: 1fr; }
   .food-banner::after { display: none; }   /* hide the decorative emoji */
@@ -1433,7 +1492,9 @@ footer a { color: var(--orange-l); }
   /* On small phones, even more stacking */
   section { padding: 64px 0; }
   .card-grid { grid-template-columns: 1fr; }
-  .testimonial-grid { grid-template-columns: 1fr; }
+  /* testimonial carousel: 1 card at a time on mobile */
+  .testimonial-carousel { padding: 0 44px; }
+  .testimonial-card { flex: 0 0 100%; }
   .about-float-cards { grid-template-columns: 1fr; }
 
   .hero h1 { font-size: 2.2rem; }

@@ -33,7 +33,7 @@
   The <head> is invisible to users. It contains:
     - Page title (shown in the browser tab)
     - Meta tags (description for search engines, viewport for mobile)
-    - Links to external fonts and our stylesheet
+    - Links to external fonts, our stylesheet, and SEO/social metadata
 -->
 <head>
   <!-- charset tells the browser to expect all text characters (including emojis) -->
@@ -46,8 +46,56 @@
   <!-- The text shown in the browser tab and in Google search results -->
   <title>See You Lodge & Restaurant — Shikha Village, Annapurna Circuit</title>
 
-  <!-- Description shown under the title in Google search results -->
-  <meta name="description" content="Family-run lodge in Shikha village, Myagdi district, Nepal. Cozy rooms, homemade bread and cakes, mountain views, hot showers. On the Annapurna Circuit between Tatopani and Ghorepani." />
+  <!-- Description shown under the title in Google search results.
+       Keep it under ~160 characters so Google doesn't truncate it. -->
+  <meta name="description" content="Family-run lodge in Shikha village on the Annapurna Circuit, Nepal. Cozy rooms, homemade bread and cakes, mountain views, hot showers — between Tatopani and Ghorepani." />
+
+  <!-- ── Favicon ───────────────────────────────────────────────────────────────
+       The tiny icon shown in the browser tab and bookmarks. An SVG favicon
+       stays sharp at every size (16px on a tab, 180px as an iOS home-screen
+       icon) without needing separate .ico/.png files. -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+
+  <!-- theme-color sets the colour of the browser toolbar on mobile.
+       Using our navy brand colour for a more "app-like" feel. -->
+  <meta name="theme-color" content="#1B4F8A" />
+
+  <!-- robots=index,follow is the default — explicitly tells search engines:
+       "please do list this page in search, and follow links on it". -->
+  <meta name="robots" content="index,follow" />
+
+  <!-- Live domain: https://seeyoulodgeshikha.com/
+       If this ever changes, update every absolute URL in the tags below AND
+       inside the JSON-LD block near the bottom of <head> — keep them in sync. -->
+
+  <!-- canonical tells Google: "if you find this page at several URLs, this
+       is the official one" — prevents duplicate-content issues. -->
+  <link rel="canonical" href="https://seeyoulodgeshikha.com/" />
+
+  <!-- ── Open Graph tags ──────────────────────────────────────────────────────
+       Used by WhatsApp, Facebook, Messenger, iMessage, LinkedIn, Slack, etc.
+       to build a rich preview card when someone shares the URL. Without
+       these, sharing the site would just show a naked blue link. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="See You Lodge &amp; Restaurant" />
+  <meta property="og:title" content="See You Lodge &amp; Restaurant — Shikha Village, Annapurna Circuit" />
+  <meta property="og:description" content="Family-run teahouse in Shikha village, Nepal. Homemade bread, mountain views, hot showers — between Tatopani and Ghorepani on the Annapurna Circuit." />
+  <meta property="og:url" content="https://seeyoulodgeshikha.com/" />
+  <meta property="og:image" content="https://seeyoulodgeshikha.com/images/social-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Snow-capped Dhaulagiri and Annapurna peaks seen from Shikha village" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- ── Twitter card ─────────────────────────────────────────────────────────
+       Twitter reads its own set of tags (not Open Graph). "summary_large_image"
+       means the photo shows at full width instead of as a tiny thumbnail. -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="See You Lodge &amp; Restaurant — Shikha, Nepal" />
+  <meta name="twitter:description" content="Family-run teahouse on the Annapurna Circuit. Homemade bread, mountain views, hot showers." />
+  <meta name="twitter:image" content="https://seeyoulodgeshikha.com/images/social-preview.jpg" />
+  <meta name="twitter:image:alt" content="Snow-capped Dhaulagiri peak seen from Shikha village" />
 
   <!-- Load fonts from Google Fonts (a free font service).
        We use two fonts:
@@ -62,6 +110,113 @@
   <!-- Link to our stylesheet. rel="stylesheet" tells the browser what kind of
        file it is. href is the path to the file (in the same folder as this file). -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- ══════════════════════════════════════════════════════════════════════════
+       Structured Data (JSON-LD) — LodgingBusiness
+       ══════════════════════════════════════════════════════════════════════════
+       This block describes See You Lodge in a machine-readable format using
+       the schema.org vocabulary. Google, Bing, and other search engines read
+       this to build rich "business card" results — with map location, photos,
+       amenities, ratings, and reviews.
+
+       Validate any edits you make with Google's free Rich Results Test:
+         https://search.google.com/test/rich-results
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "See You Lodge & Restaurant",
+    "description": "Family-run teahouse and restaurant in Shikha village on the Annapurna Circuit, Myagdi district, Nepal. Cozy rooms, homemade bread and cakes, mountain views, and reliable hot showers — between Tatopani and Ghorepani on the Khibang–Ghorepani trail.",
+    "url": "https://seeyoulodgeshikha.com/",
+    "telephone": "+977-9847712898",
+    "email": "info.seeyoulodge@gmail.com",
+    "image": [
+      "https://seeyoulodgeshikha.com/images/social-preview.jpg",
+      "https://seeyoulodgeshikha.com/images/lodge-exterior-front.jpg",
+      "https://seeyoulodgeshikha.com/images/lodge-room-twin-mountain-view.jpg",
+      "https://seeyoulodgeshikha.com/images/lodge-restaurant-dining-room.jpg",
+      "https://seeyoulodgeshikha.com/images/annapurna-mountain-panorama.jpg"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Shikha Village",
+      "addressLocality": "Shikha",
+      "addressRegion": "Gandaki Province",
+      "addressCountry": "NP"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 28.495,
+      "longitude": 83.635
+    },
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Hot shower",         "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Solar hot water",    "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Mountain view",      "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Restaurant on site", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Homemade bakery",    "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Rooftop terrace",    "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Free WiFi",          "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Kitchen garden",     "value": true }
+    ],
+    "servesCuisine": ["Nepali", "International"],
+    "priceRange": "$",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "5",
+      "reviewCount": "5",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "review": [
+      {
+        "@type": "Review",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "author": { "@type": "Person", "name": "Ariana Goia" },
+        "reviewBody": "We stayed two nights in the See You Lodge from Shikha. The hosts were very nice and welcoming. The food was amazing and we tried their traditional raksi. Also the village is very beautiful."
+      },
+      {
+        "@type": "Review",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "author": { "@type": "Person", "name": "Yi Jen Chang" },
+        "reviewBody": "Very clean and comfy room with amazing mountain view. It's a family-run hotel with a garden where they grow veggies. You can expect delicious home-made food and their apple pie is not to be missed!"
+      },
+      {
+        "@type": "Review",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "author": { "@type": "Person", "name": "Dmitry Koshkin" },
+        "reviewBody": "Great place to stay on the way to Ghorepani. New clean rooms, really hot solar shower, tasty food (especially momos), friendly owners and terrific views of the valley and Dhaulagiri."
+      },
+      {
+        "@type": "Review",
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "author": { "@type": "Person", "name": "MariaK449" },
+        "reviewBody": "We were surprised to find this impeccably clean and well-maintained accommodation. The room had a private bathroom with a lovely hot shower, and everything was spotless. The food was also very good. The value for money was excellent."
+      }
+    ]
+  }
+  </script>
+  <!--
+    TODO for Sabino — small fields you may want to refine later:
+
+      1. "geo" latitude/longitude — I used approximate coordinates for Shikha
+         (28.495, 83.635). Please verify by opening Google Maps, finding the
+         lodge, right-clicking the pin, and copying the exact numbers.
+
+      2. "priceRange" — "$" means inexpensive. Schema.org accepts "$", "$$",
+         "$$$", "$$$$" OR a real number range like "NPR 500–2000". Adjust
+         if you'd rather show real per-night prices.
+
+      3. "reviewCount" — I set to 5 (the reviews shown on the page). If your
+         Google Business Profile has many more real reviews, bump this up
+         and consider adding "aggregateRating" sourced from Google's totals.
+
+      4. Optional additions:
+         - "openingHoursSpecification": [{...}] if you have set check-in hours
+         - "sameAs": ["https://facebook.com/...", "https://instagram.com/..."]
+           to connect your social profiles
+  -->
 </head>
 
 <!-- ── Body Section ──────────────────────────────────────────────────────────
@@ -646,7 +801,7 @@
 
 
 <!-- ── Testimonials Section ──────────────────────────────────────────────────────
-  Three guest reviews shown as cards.
+  Five real guest reviews from Google and TripAdvisor, in a sliding carousel.
 -->
 <section id="testimonials">
   <div class="container">
@@ -654,49 +809,93 @@
     <h2 class="section-title" style="margin-bottom:8px;">What Trekkers Say</h2>
     <div class="divider"></div>
 
-    <!-- Three testimonial cards side by side -->
-    <div class="testimonial-grid">
+    <!-- .testimonial-carousel wraps the arrow buttons + the sliding track.
+         padding: 0 52px in CSS makes room for the absolutely-positioned buttons. -->
+    <div class="testimonial-carousel">
 
-      <div class="testimonial-card">
-        <!-- Star rating — five ★ characters -->
-        <div class="stars">★★★★★</div>
-        <p>"The homemade bread here was genuinely the best thing I ate on the entire Annapurna Circuit. The family was so welcoming — we ended up staying two nights instead of one!"</p>
-        <div class="reviewer">
-          <!-- reviewer-avatar is a small colored circle with a flag emoji -->
-          <!-- style="background:..." sets the background color directly on the element -->
-          <div class="reviewer-avatar" style="background:#c8dff8;">🇩🇪</div>
-          <div>
-            <div class="reviewer-name">Markus &amp; Lena</div>
-            <div class="reviewer-country">Germany · Annapurna Circuit</div>
+      <!-- Left arrow button — disabled when already at the first card -->
+      <button class="carousel-btn" id="carousel-prev" aria-label="Previous reviews">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <!-- overflow:hidden clips any cards outside the visible 3-wide window -->
+      <div class="testimonial-track-wrapper">
+        <!-- The track slides left/right via transform: translateX() in JS -->
+        <div class="testimonial-track" id="testimonial-track">
+
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"We stayed two nights in the See You Lodge from Shikha. The hosts were very nice and welcoming. The food was amazing and we tried their traditional raksi. Also the village is very beautiful."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#d4e8f5;">AG</div>
+              <div>
+                <div class="reviewer-name">Ariana Goia</div>
+                <div class="reviewer-country">Google · 3 months ago</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Hot shower after two days of trekking — absolute bliss. The room had a gorgeous view of the mountains and the dal bhat was piping hot and delicious. Highly recommend stopping here."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar" style="background:#fde8c0;">🇺🇸</div>
-          <div>
-            <div class="reviewer-name">Sarah J.</div>
-            <div class="reviewer-country">USA · Solo trekker</div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Very clean and comfy room with amazing mountain view. It's a family-run hotel with a garden where they grow veggies. You can expect delicious home-made food and their apple pie is not to be missed!"</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#fce8d4;">YJ</div>
+              <div>
+                <div class="reviewer-name">Yi Jen Chang</div>
+                <div class="reviewer-country">Google · Local Guide</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Shikha is an underrated gem and See You Lodge makes it even better. The apple cake with masala tea on the rooftop watching sunset over the peaks — I still dream about it."</p>
-        <div class="reviewer">
-          <div class="reviewer-avatar" style="background:#c0d8f5;">🇦🇺</div>
-          <div>
-            <div class="reviewer-name">James T.</div>
-            <div class="reviewer-country">Australia · Ghorepani trek</div>
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Great location for a midway stop between Tatopani and Ghorepani. Food is very good especially the dal bhat cooked with fresh ingredients. Rooms have working wifi and solar hot showers. Clean and not humid."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#d4ead4;">⭐</div>
+              <div>
+                <div class="reviewer-name">Anonymous</div>
+                <div class="reviewer-country">Google</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-    </div><!-- end .testimonial-grid -->
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"Great place to stay on the way to Ghorepani. New clean rooms, really hot solar shower, tasty food (especially momos), friendly owners and terrific views of the valley and Dhaulagiri."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#f5d4d4;">DK</div>
+              <div>
+                <div class="reviewer-name">Dmitry Koshkin</div>
+                <div class="reviewer-country">Google · Local Guide</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p>"We were surprised to find this impeccably clean and well-maintained accommodation. The room had a private bathroom with a lovely hot shower, and everything was spotless. The food was also very good. The value for money was excellent."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:#e8d4f5;">MK</div>
+              <div>
+                <div class="reviewer-name">MariaK449</div>
+                <div class="reviewer-country">TripAdvisor</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end .testimonial-track -->
+      </div><!-- end .testimonial-track-wrapper -->
+
+      <!-- Right arrow button — disabled when at the last visible card -->
+      <button class="carousel-btn" id="carousel-next" aria-label="Next reviews">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
+        </svg>
+      </button>
+
+    </div><!-- end .testimonial-carousel -->
   </div>
 </section>
 
@@ -726,8 +925,10 @@
             <div class="contact-method-icon icon-bg-amber">📞</div>
             <div>
               <div class="contact-method-label">Phone</div>
-              <!-- class="placeholder" styles this differently while the number isn't added yet -->
-              <div class="contact-method-value placeholder">+977 — (add phone number)</div>
+              <div class="contact-method-value">
+                <a href="tel:+9779847712898">+977 9847712898</a><br>
+                <a href="tel:+9779846778061">+977 9846778061</a>
+              </div>
             </div>
           </div>
 
@@ -735,7 +936,9 @@
             <div class="contact-method-icon icon-bg-green">💬</div>
             <div>
               <div class="contact-method-label">WhatsApp</div>
-              <div class="contact-method-value placeholder">+977 — (add WhatsApp number)</div>
+              <div class="contact-method-value">
+                <a href="https://wa.me/9779803262532" target="_blank" rel="noopener">+977 9803262532</a>
+              </div>
             </div>
           </div>
 
@@ -743,7 +946,9 @@
             <div class="contact-method-icon icon-bg-blue">📧</div>
             <div>
               <div class="contact-method-label">Email</div>
-              <div class="contact-method-value placeholder">your@email.com</div>
+              <div class="contact-method-value">
+                <a href="mailto:info.seeyoulodge@gmail.com">info.seeyoulodge@gmail.com</a>
+              </div>
             </div>
           </div>
 
@@ -763,54 +968,40 @@
       <div class="contact-form">
         <h3>Send Us a Message</h3>
 
-        <!-- <form> groups form inputs together.
-             onsubmit="handleSubmit(event)" calls our JS function when submitted.
-             "event" is automatically passed by the browser and lets us use
-             e.preventDefault() to stop the page from reloading. -->
-        <form onsubmit="handleSubmit(event)">
+        <!-- Netlify Forms: data-netlify="true" tells Netlify to capture submissions.
+             name="booking-enquiry" is the form's identifier in the Netlify dashboard.
+             onsubmit="handleSubmit(event)" sends the data via fetch (no page reload). -->
+        <form name="booking-enquiry" method="POST" data-netlify="true" onsubmit="handleSubmit(event)" id="booking-form">
+
+          <!-- Netlify requires this hidden field when submitting via JavaScript fetch -->
+          <input type="hidden" name="form-name" value="booking-enquiry" />
 
           <!-- form-row puts two fields side by side -->
           <div class="form-row">
             <div class="form-group">
-              <!-- <label> describes what an input is for.
-                   for="name" connects it to the input with id="name" —
-                   clicking the label focuses the input. -->
               <label for="name">Your Name</label>
-              <!-- type="text" means a plain text input field.
-                   placeholder shows grey hint text when empty.
-                   required means the form won't submit if this is empty. -->
-              <input type="text" id="name" placeholder="e.g. Maria Lopez" required />
+              <input type="text" id="name" name="name" placeholder="e.g. Maria Lopez" required />
             </div>
             <div class="form-group">
               <label for="email">Email Address</label>
-              <!-- type="email" validates that what's typed looks like an email -->
-              <input type="email" id="email" placeholder="your@email.com" required />
+              <input type="email" id="email" name="email" placeholder="your@email.com" required />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
-              <label for="checkin">Check-in Date</label>
-              <!-- type="date" shows a calendar picker -->
-              <input type="date" id="checkin" />
+              <label for="arrival">Arrival Date</label>
+              <input type="date" id="arrival" name="arrival" />
             </div>
             <div class="form-group">
-              <label for="nights">Number of Nights</label>
-              <!-- <select> creates a dropdown menu.
-                   Each <option> is one choice in the list. -->
-              <select id="nights">
-                <option value="">Select…</option>
-                <option>1 night</option>
-                <option>2 nights</option>
-                <option>3 nights</option>
-                <option>4+ nights</option>
-              </select>
+              <label for="departure">Departure Date</label>
+              <input type="date" id="departure" name="departure" />
             </div>
           </div>
 
           <div class="form-group">
             <label for="guests">Number of Guests</label>
-            <select id="guests">
+            <select id="guests" name="guests">
               <option value="">Select…</option>
               <option>1 person</option>
               <option>2 people</option>
@@ -821,12 +1012,10 @@
 
           <div class="form-group">
             <label for="message">Message or Questions</label>
-            <!-- <textarea> is a multi-line text input. It can be resized by the user. -->
-            <textarea id="message" placeholder="Trail conditions, dietary needs, anything you'd like to know…"></textarea>
+            <textarea id="message" name="message" placeholder="Trail conditions, dietary needs, anything you'd like to know…"></textarea>
           </div>
 
-          <!-- type="submit" makes this button submit the form when clicked -->
-          <button type="submit" class="btn-submit">✉ Send Message</button>
+          <button type="submit" class="btn-submit">✉ Send Enquiry</button>
 
         </form><!-- end form -->
 
