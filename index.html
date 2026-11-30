@@ -702,81 +702,60 @@
       <!-- Visual trail map -->
       <div class="trail-map">
         <div class="trail-title">
-          🗺 Routes from Shikha Village
+          🗺 Trail Loop: Pokhara → Tatopani → Ghorepani → Pokhara
         </div>
 
-        <!-- SVG route map showing all trekking options from Shikha -->
-        <svg viewBox="0 0 520 370" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;margin-top:8px;" aria-label="Route map showing trekking options from Shikha Village">
+        <div class="trail-line" style="max-width:420px; margin:0 auto;">
 
-          <!-- Background mountain silhouettes -->
-          <polygon points="10,300 80,175 150,300" fill="rgba(255,255,255,0.06)"/>
-          <polygon points="130,300 235,125 340,300" fill="rgba(255,255,255,0.05)"/>
-          <polygon points="295,300 395,135 495,300" fill="rgba(255,255,255,0.06)"/>
+          <div class="trail-stop">
+            <div class="trail-dot"></div>
+            <div>
+              <div class="trail-stop-name">Pokhara <span class="elev-badge">820m</span></div>
+              <div class="trail-stop-info">Start & end · jeep to Beni then Tatopani (~5–6 hrs)</div>
+            </div>
+          </div>
 
-          <!-- ROUTE: Classic loop — Pokhara→Tatopani→Shikha→Ghorepani→Poon Hill→Ghandruk→Pokhara (amber) -->
-          <polyline points="440,318 158,272 262,210 168,148 142,106" stroke="#F5A623" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="168,148 378,145 440,318" stroke="#F5A623" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8,5"/>
+          <div class="trail-stop">
+            <div class="trail-dot"></div>
+            <div>
+              <div class="trail-stop-name">Tatopani <span class="elev-badge">1,190m</span></div>
+              <div class="trail-stop-info">Famous hot springs · begin the trek north</div>
+            </div>
+          </div>
 
-          <!-- ROUTE: Khopra Danda — branch northwest from Ghorepani (teal) -->
-          <line x1="168" y1="148" x2="62" y2="88" stroke="#34D399" stroke-width="2.5" stroke-dasharray="7,4" stroke-linecap="round"/>
+          <div class="trail-stop">
+            <div class="trail-dot highlight"></div>
+            <div>
+              <div class="trail-stop-name highlight">📍 Shikha — See You Lodge <span class="elev-badge">1,935m</span></div>
+              <div class="trail-stop-info">You are here · ~3–4 hrs from Tatopani · perfect overnight stop</div>
+            </div>
+          </div>
 
-          <!-- ROUTE: Jomsom/Mustang — branch north from Tatopani along Kali Gandaki (blue) -->
-          <line x1="158" y1="272" x2="108" y2="28" stroke="#60A5FA" stroke-width="2.5" stroke-dasharray="7,4" stroke-linecap="round"/>
+          <div class="trail-stop">
+            <div class="trail-dot"></div>
+            <div>
+              <div class="trail-stop-name">Ghorepani <span class="elev-badge">2,860m</span></div>
+              <div class="trail-stop-info">~4–5 hrs from Shikha · Poon Hill sunrise viewpoint (3,210m)</div>
+            </div>
+          </div>
 
-          <!-- NODE: Jomsom -->
-          <circle cx="108" cy="28" r="5.5" fill="white" stroke="#60A5FA" stroke-width="2"/>
-          <text x="122" y="24" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600" fill="white">Jomsom</text>
-          <text x="122" y="36" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="rgba(255,255,255,0.75)">2,713m · Mustang</text>
+          <div class="trail-stop">
+            <div class="trail-dot"></div>
+            <div>
+              <div class="trail-stop-name">Ghandruk <span class="elev-badge">1,940m</span></div>
+              <div class="trail-stop-info">Traditional Gurung village · via Tadapani (~6–7 hrs from Ghorepani)</div>
+            </div>
+          </div>
 
-          <!-- NODE: Khopra Danda -->
-          <circle cx="62" cy="88" r="5.5" fill="white" stroke="#34D399" stroke-width="2"/>
-          <text x="76" y="84" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600" fill="white">Khopra Danda</text>
-          <text x="76" y="96" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="rgba(255,255,255,0.75)">3,660m</text>
+          <div class="trail-stop">
+            <div class="trail-dot"></div>
+            <div>
+              <div class="trail-stop-name">Pokhara <span class="elev-badge">820m</span></div>
+              <div class="trail-stop-info">Return by jeep via Nayapul (~3 hrs)</div>
+            </div>
+          </div>
 
-          <!-- NODE: Poon Hill -->
-          <circle cx="142" cy="106" r="5.5" fill="white" stroke="#F5A623" stroke-width="2"/>
-          <text x="130" y="103" font-family="system-ui,-apple-system,sans-serif" font-size="10" font-weight="600" fill="white" text-anchor="end">Poon Hill</text>
-          <text x="130" y="114" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="rgba(255,255,255,0.75)" text-anchor="end">3,210m</text>
-
-          <!-- NODE: Ghorepani -->
-          <circle cx="168" cy="148" r="6.5" fill="white" stroke="#F5A623" stroke-width="2.5"/>
-          <text x="155" y="145" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600" fill="white" text-anchor="end">Ghorepani</text>
-          <text x="155" y="157" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="rgba(255,255,255,0.75)" text-anchor="end">2,860m</text>
-
-          <!-- NODE: Ghandruk -->
-          <circle cx="378" cy="145" r="6.5" fill="white" stroke="#F5A623" stroke-width="2.5"/>
-          <text x="393" y="142" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600" fill="white">Ghandruk</text>
-          <text x="393" y="154" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="rgba(255,255,255,0.75)">1,940m</text>
-
-          <!-- NODE: Shikha — See You Lodge (central, highlighted) -->
-          <circle cx="262" cy="210" r="14" fill="#F5A623" stroke="white" stroke-width="3.5"/>
-          <circle cx="262" cy="210" r="6" fill="white"/>
-          <rect x="282" y="197" width="148" height="30" rx="6" fill="rgba(0,0,0,0.35)"/>
-          <text x="290" y="210" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" fill="white">See You Lodge</text>
-          <text x="290" y="222" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="rgba(255,255,255,0.85)">Shikha · 1,935m</text>
-
-          <!-- NODE: Tatopani -->
-          <circle cx="158" cy="272" r="6.5" fill="white" stroke="#F5A623" stroke-width="2.5"/>
-          <text x="144" y="269" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600" fill="white" text-anchor="end">Tatopani</text>
-          <text x="144" y="281" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="rgba(255,255,255,0.75)" text-anchor="end">1,190m</text>
-
-          <!-- NODE: Pokhara -->
-          <circle cx="440" cy="318" r="8" fill="white" stroke="#F5A623" stroke-width="2.5"/>
-          <text x="455" y="315" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700" fill="white">Pokhara</text>
-          <text x="455" y="327" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">820m · start / end</text>
-
-          <!-- LEGEND -->
-          <g transform="translate(262,248)">
-            <rect x="0" y="0" width="252" height="68" rx="8" fill="rgba(0,0,0,0.28)"/>
-            <line x1="10" y1="14" x2="30" y2="14" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round"/>
-            <text x="38" y="18" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="white">Classic loop · Poon Hill</text>
-            <line x1="10" y1="34" x2="30" y2="34" stroke="#34D399" stroke-width="2" stroke-dasharray="5,3" stroke-linecap="round"/>
-            <text x="38" y="38" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="white">Khopra Danda route</text>
-            <line x1="10" y1="54" x2="30" y2="54" stroke="#60A5FA" stroke-width="2" stroke-dasharray="5,3" stroke-linecap="round"/>
-            <text x="38" y="58" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="white">Jomsom / Mustang route</text>
-          </g>
-
-        </svg>
+        </div>
       </div><!-- end .trail-map -->
 
       <!-- Right column: fact cards and directions -->
