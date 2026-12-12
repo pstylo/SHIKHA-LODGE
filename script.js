@@ -144,8 +144,14 @@ for (let i = 0; i < 80; i++) {
   When the form is submitted we:
     1. Prevent the default browser behaviour (page reload / redirect)
     2. Encode all the form fields as URL params and POST them to Netlify
-    3. On success: hide the form and show the "Thank you!" message
-    4. On network error: show the message anyway so the user isn't left confused
+    3. If Netlify accepted it: hide the form and show the "Thank you!" message
+    4. If anything went wrong: keep the form (so nothing typed is lost) and
+       show a message pointing the guest to WhatsApp or email instead
+
+  Important: fetch() only "fails" when there is no internet connection.
+  If the server answers with an error (like 404), fetch still "succeeds",
+  so we must check response.ok ourselves. Otherwise a guest could see
+  "Thank you!" for an enquiry that never reached us.
 
   Netlify Forms reads the "form-name" hidden field to know which form this is.
   URLSearchParams(new FormData(form)) converts the form's fields into the
@@ -154,21 +160,26 @@ for (let i = 0; i < 80; i++) {
 function handleSubmit(e) {
   e.preventDefault();
 
-  const form = e.target;
+  const form     = e.target;
+  const button   = form.querySelector('.btn-submit');
+  const errorBox = document.getElementById('form-error');
+
+  errorBox.style.display = 'none';  // clear any earlier error
+  button.disabled = true;           // stop double-clicks sending it twice
 
   fetch('/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(new FormData(form)).toString()
   })
-  .then(() => {
+  .then(response => {
+    if (!response.ok) throw new Error('Form not accepted: ' + response.status);
     form.style.display = 'none';
     document.getElementById('form-success').style.display = 'block';
   })
   .catch(() => {
-    // Still show success — the submission likely went through
-    form.style.display = 'none';
-    document.getElementById('form-success').style.display = 'block';
+    errorBox.style.display = 'block';
+    button.disabled = false;        // let the guest try again
   });
 }
 

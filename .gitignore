@@ -1,0 +1,3 @@
+# Business pilot: holds guest details and prices. Netlify publishes this whole
+# folder, so anything committed here becomes public on the website.
+pilot/
