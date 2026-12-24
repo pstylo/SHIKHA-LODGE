@@ -272,3 +272,14 @@ document.querySelectorAll('.card, .fact-card, .float-card').forEach(el => {
 
   slide();  // set initial button states (prev disabled at start)
 }());
+
+
+/* ── Hide the WhatsApp button over the contact section ───────────────────────
+  The contact section already shows the WhatsApp number, and the floating
+  button would cover the booking form there.
+*/
+const whatsappFloat = document.getElementById('whatsapp-float');
+
+new IntersectionObserver(([entry]) => {
+  whatsappFloat.classList.toggle('is-hidden', entry.isIntersecting);
+}).observe(document.getElementById('contact'));

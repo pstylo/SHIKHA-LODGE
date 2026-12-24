@@ -1503,3 +1503,32 @@ footer a { color: var(--orange-l); }
 
   .contact-form { padding: 24px 20px; }
 }
+
+
+/* ── WhatsApp button ─────────────────────────────────────────────────────────
+   Hidden on wide screens, fixed to the bottom right on phones and tablets.
+   z-index 98 keeps it below the mobile menu (99) and the nav bar (100).
+*/
+.whatsapp-float { display: none; }
+
+@media (max-width: 900px) {
+  .whatsapp-float {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 98;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #0B7A43;
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(0,0,0,.3);
+    transition: opacity .2s, visibility .2s;
+  }
+
+  /* script.js adds this class while the contact section is on screen */
+  .whatsapp-float.is-hidden { opacity: 0; visibility: hidden; }
+}
